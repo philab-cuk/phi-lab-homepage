@@ -8,7 +8,9 @@ export async function fetchByDoi(doi) {
   const json = await res.json()
   const m = json.message
   const year = m.issued?.['date-parts']?.[0]?.[0] || m.published?.['date-parts']?.[0]?.[0]
-  const date = (m.issued?.['date-parts']?.[0] || []).join('-')
+  // 2026.03.15 형식(사이트 표기 관례). 연도만 있으면 날짜는 비운다.
+  const parts = m.issued?.['date-parts']?.[0] || []
+  const date = parts.length > 1 ? parts.map((x, i) => (i === 0 ? x : String(x).padStart(2, '0'))).join('.') : ''
   const authors = (m.author || []).map(a => ({
     name: [a.family, a.given?.[0] ? a.given.split(/\s+/).map(x => x[0]).join('') : null].filter(Boolean).join(' '),
     full_name: [a.given, a.family].filter(Boolean).join(' '),

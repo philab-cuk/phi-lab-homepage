@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { fetchByDoi, parseBibtex } from '../../lib/publications-import'
+import { parsePubDate } from '../../lib/pubDate'
 import { PageHeader, Button, Table, Modal, Field, TextInput, TextArea, Select, ErrorBanner, useConfirm, useDeleteMode } from '../../components/admin/AdminUI'
 
 const CATEGORIES = [
@@ -55,6 +56,7 @@ export default function AdminPublications() {
 
   const filtered = rows.filter(r => r.category === tab)
   const authorById = new Map(authors.map(a => [a.id, a]))
+  const isArticle = edit?.category === 'article'
 
   async function save() {
     setError(null)
@@ -216,7 +218,7 @@ export default function AdminPublications() {
                 {r._authors.slice(0,5).map(pa => authorById.get(pa.author_id)?.name).join(', ')}{r._authors.length > 5 ? ` (+${r._authors.length - 5})` : ''}
               </div>
             </> },
-            { key: 'venue', label: 'Venue', render: r => <>{r.venue}{r.venue_details ? <span style={{ color: '#666' }}> · {r.venue_details}</span> : null}</> },
+            { key: 'venue', label: tab === 'article' ? 'Journal' : 'Conference', render: r => <>{r.venue}{r.venue_details ? <span style={{ color: '#666' }}> · {r.venue_details}</span> : null}</> },
             { key: 'doi', label: 'DOI', render: r => r.doi ? <code style={{ fontSize: '0.7rem' }}>{r.doi}</code> : '' },
             {
               key: 'actions', label: '', render: r => (
@@ -268,20 +270,38 @@ export default function AdminPublications() {
         {edit && (
           <fieldset disabled={viewing} style={{ border: 0, padding: 0, margin: 0, minInlineSize: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem 1rem' }}>
             <Field label="ID" hint={isNew ? '자동 생성된 UID (변경 불가)' : '변경 불가.'}><TextInput value={edit.id} disabled /></Field>
-            <Field label="Category"><Select value={edit.category} options={CATEGORIES} onChange={e => setEdit({...edit, category: e.target.value})} /></Field>
+            <Field label="Type (유형)"><Select value={edit.category} options={CATEGORIES} onChange={e => setEdit({...edit, category: e.target.value})} /></Field>
             <div style={{ gridColumn: '1 / -1' }}>
-              <Field label="Title"><TextInput value={edit.title||''} onChange={e => setEdit({...edit, title: e.target.value})} /></Field>
+              <Field label="Title (제목)" required><TextInput value={edit.title||''} onChange={e => setEdit({...edit, title: e.target.value})} /></Field>
             </div>
-            <Field label="Venue"><TextInput value={edit.venue||''} onChange={e => setEdit({...edit, venue: e.target.value || null})} /></Field>
-            <Field label="Venue details"><TextInput value={edit.venue_details||''} onChange={e => setEdit({...edit, venue_details: e.target.value || null})} /></Field>
-            <Field label="Year"><TextInput type="number" value={edit.year||0} onChange={e => setEdit({...edit, year: Number(e.target.value)||0})} /></Field>
-            <Field label="Date (원문)"><TextInput value={edit.date||''} onChange={e => setEdit({...edit, date: e.target.value || null})} /></Field>
-            <Field label="Location"><TextInput value={edit.location||''} onChange={e => setEdit({...edit, location: e.target.value || null})} /></Field>
-            <Field label="DOI"><TextInput value={edit.doi||''} onChange={e => setEdit({...edit, doi: e.target.value || null})} /></Field>
+            <Field label={isArticle ? 'Journal (학술지명)' : 'Conference (학회·학술대회명)'}>
+              <TextInput value={edit.venue||''} onChange={e => setEdit({...edit, venue: e.target.value || null})} />
+            </Field>
+            {(isArticle || edit.venue_details) && (
+              <Field label="Volume(Issue):Pages (권(호):쪽)" hint="예: 28(3):e12345 · 아직 없으면 비워 두세요.">
+                <TextInput value={edit.venue_details||''} onChange={e => setEdit({...edit, venue_details: e.target.value || null})} />
+              </Field>
+            )}
+            {(!isArticle || edit.location) && (
+              <Field label="Location (개최지)" hint="예: Seoul, Korea">
+                <TextInput value={edit.location||''} onChange={e => setEdit({...edit, location: e.target.value || null})} />
+              </Field>
+            )}
+            <Field label="Year (연도)" required><TextInput type="number" value={edit.year||0} onChange={e => setEdit({...edit, year: Number(e.target.value)||0})} /></Field>
+            <Field
+              label={isArticle ? 'Publication date (게재일)' : 'Presentation date (발표일)'}
+              hint={
+                edit.date && !parsePubDate(edit.date, edit.year)
+                  ? <span style={{ color: '#c33' }}>날짜로 인식되지 않습니다 — 이 항목은 해당 연도 맨 아래에 표시됩니다. 예: 2026.11.20</span>
+                  : '같은 연도 안에서 최신순 정렬에 쓰입니다. 예: 2026.11.20 또는 November 20, 2026 (비우면 연도 맨 아래)'
+              }
+            >
+              <TextInput value={edit.date||''} placeholder="2026.11.20" onChange={e => setEdit({...edit, date: e.target.value || null})} />
+            </Field>
+            <Field label="DOI" hint="예: 10.2196/12345 (https://doi.org/ 없이)"><TextInput value={edit.doi||''} onChange={e => setEdit({...edit, doi: e.target.value || null})} /></Field>
             <div style={{ gridColumn: '1 / -1' }}>
-              <Field label="URL"><TextInput value={edit.url||''} onChange={e => setEdit({...edit, url: e.target.value || null})} /></Field>
+              <Field label="URL (DOI가 없을 때의 원문 링크)"><TextInput value={edit.url||''} onChange={e => setEdit({...edit, url: e.target.value || null})} /></Field>
             </div>
-            <Field label="Featured"><Select value={edit.featured?'true':'false'} options={['true','false']} onChange={e => setEdit({...edit, featured: e.target.value==='true'})} /></Field>
 
             <div style={{ gridColumn: '1 / -1', borderTop: '1px solid #eee', paddingTop: '0.75rem', marginTop: '0.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -292,8 +312,8 @@ export default function AdminPublications() {
                 {edit._authors.map((a, i) => (
                   <div key={i} style={{ display: 'grid', gridTemplateColumns: '20px 1fr 1fr auto auto auto auto auto', gap: '0.25rem', alignItems: 'center', marginBottom: '0.25rem' }}>
                     <span style={{ fontSize: '0.75rem', color: '#888' }}>{i + 1}</span>
-                    <TextInput placeholder="name (Kim HJ)" value={a.name} onChange={e => { const next = [...edit._authors]; next[i] = {...a, name: e.target.value}; setEdit({...edit, _authors: next}) }} />
-                    <TextInput placeholder="full name (Hyo Jung Kim)" value={a.full_name||''} onChange={e => { const next = [...edit._authors]; next[i] = {...a, full_name: e.target.value}; setEdit({...edit, _authors: next}) }} />
+                    <TextInput placeholder="표기명 (Kim HJ)" value={a.name} onChange={e => { const next = [...edit._authors]; next[i] = {...a, name: e.target.value}; setEdit({...edit, _authors: next}) }} />
+                    <TextInput placeholder="전체 이름 (Hyo Jung Kim)" value={a.full_name||''} onChange={e => { const next = [...edit._authors]; next[i] = {...a, full_name: e.target.value}; setEdit({...edit, _authors: next}) }} />
                     <label style={{ fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: 2 }}>
                       <input type="checkbox" checked={!!a.is_pi} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_pi: e.target.checked}; setEdit({...edit, _authors: next}) }} />PI
                     </label>
