@@ -196,6 +196,9 @@ function mapPublication(p) {
     doi: p.doi,
     url: p.url,
     featured: p.featured,
+    impactFactor: p.impact_factor ?? null,
+    jcrRank: p.jcr_rank ?? null,
+    jcrYear: p.jcr_year ?? null,
     authors,
   }
 }

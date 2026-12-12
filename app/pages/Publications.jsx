@@ -137,6 +137,9 @@ function PubItem({ pub }) {
       })()}
       <p className="my-1 text-[15px] text-meta">
         {CATEGORY_LABEL[pub.category]}
+        {isArticle && pub.impactFactor != null && <> · IF {pub.impactFactor}</>}
+        {isArticle && pub.jcrRank && <> · {pub.jcrRank}</>}
+        {isArticle && pub.jcrYear && (pub.impactFactor != null || pub.jcrRank) && <> · JCR {pub.jcrYear}</>}
         {' · '}
         <CopyBibtex pub={pub} />
       </p>

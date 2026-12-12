@@ -15,6 +15,7 @@ function emptyPub() {
     id: '', category: 'article', title: '', venue: null, venue_details: null,
     location: null, date: null, year: new Date().getFullYear(), doi: null, url: null,
     featured: false, display_order: 0,
+    impact_factor: null, jcr_rank: null, jcr_year: null,
     _authors: [],
   }
 }
@@ -66,6 +67,9 @@ export default function AdminPublications() {
         venue: edit.venue, venue_details: edit.venue_details, location: edit.location,
         date: edit.date, year: Number(edit.year), doi: edit.doi, url: edit.url,
         featured: !!edit.featured, display_order: edit.display_order || 0,
+        impact_factor: edit.impact_factor === '' || edit.impact_factor == null ? null : Number(edit.impact_factor),
+        jcr_rank: edit.jcr_rank || null,
+        jcr_year: edit.jcr_year ? Number(edit.jcr_year) : null,
       }
       if (!payload.title || !payload.category || !payload.year) throw new Error('title / category / year 필수')
 
@@ -299,6 +303,19 @@ export default function AdminPublications() {
               <TextInput value={edit.date||''} placeholder="2026.11.20" onChange={e => setEdit({...edit, date: e.target.value || null})} />
             </Field>
             <Field label="DOI" hint="예: 10.2196/12345 (https://doi.org/ 없이)"><TextInput value={edit.doi||''} onChange={e => setEdit({...edit, doi: e.target.value || null})} /></Field>
+            {(isArticle || edit.impact_factor != null || edit.jcr_rank) && (
+              <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0 1rem' }}>
+                <Field label="Impact Factor" hint="예: 4.2">
+                  <TextInput type="number" step="0.1" min="0" value={edit.impact_factor ?? ''} onChange={e => setEdit({...edit, impact_factor: e.target.value === '' ? null : e.target.value})} />
+                </Field>
+                <Field label="JCR 순위" hint="예: Q1 · 상위 8.5% · Q1 (상위 8.5%)">
+                  <TextInput value={edit.jcr_rank||''} onChange={e => setEdit({...edit, jcr_rank: e.target.value || null})} />
+                </Field>
+                <Field label="JCR 기준 연도" hint="IF·순위가 어느 해 JCR 값인지 (선택)">
+                  <TextInput type="number" value={edit.jcr_year ?? ''} onChange={e => setEdit({...edit, jcr_year: e.target.value === '' ? null : Number(e.target.value)})} />
+                </Field>
+              </div>
+            )}
             <div style={{ gridColumn: '1 / -1' }}>
               <Field label="URL (DOI가 없을 때의 원문 링크)"><TextInput value={edit.url||''} onChange={e => setEdit({...edit, url: e.target.value || null})} /></Field>
             </div>
