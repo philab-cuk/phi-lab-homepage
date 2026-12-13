@@ -335,10 +335,10 @@ export default function AdminPublications() {
                       <input type="checkbox" checked={!!a.is_pi} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_pi: e.target.checked}; setEdit({...edit, _authors: next}) }} />PI
                     </label>
                     <label style={{ fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <input type="checkbox" checked={!!a.is_co_first} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_co_first: e.target.checked}; setEdit({...edit, _authors: next}) }} />Co-1st
+                      <input type="checkbox" checked={!!a.is_co_first} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_co_first: e.target.checked}; setEdit({...edit, _authors: next}) }} />공동 1저자(†)
                     </label>
                     <label style={{ fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <input type="checkbox" checked={!!a.is_co_correspond} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_co_correspond: e.target.checked}; setEdit({...edit, _authors: next}) }} />Co-corr
+                      <input type="checkbox" checked={!!a.is_co_correspond} onChange={e => { const next = [...edit._authors]; next[i] = {...a, is_co_correspond: e.target.checked}; setEdit({...edit, _authors: next}) }} />교신(*)
                     </label>
                     <Button onClick={() => moveAuthor(i, -1)} disabled={i === 0}>↑</Button>
                     <Button onClick={() => moveAuthor(i, 1)} disabled={i === edit._authors.length - 1}>↓</Button>

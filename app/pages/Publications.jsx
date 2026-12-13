@@ -86,6 +86,7 @@ function AuthorList({ authors }) {
         <span key={`${a.name}-${i}`}>
           {a.isPi ? <strong>{a.name}</strong> : a.name}
           {a.coFirst && <sup>†</sup>}
+          {a.coCorrespond && <sup>*</sup>}
           {i < authors.length - 1 && ', '}
         </span>
       ))}
@@ -328,6 +329,9 @@ export default function Publications() {
           <p className="mt-4 text-[15px] text-meta">
             {counts.article} articles, peer-reviewed · {counts.intl} international
             presentations · {counts.national} national presentations
+          </p>
+          <p className="mt-1 text-[13px] text-meta">
+            <sup>†</sup> Co-first author · <sup>*</sup> Corresponding author
           </p>
           {grouped.length > 0 ? (
             grouped.map(({ year, pubs }) => (
