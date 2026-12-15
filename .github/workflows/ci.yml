@@ -40,6 +40,9 @@ jobs:
       - name: Unit — 일정 날짜 계산(KST 회귀 방지)
         run: pnpm exec vitest run tests/unit/schedules-dates.test.js
 
+      - name: Unit — 초대·로그인 (이메일 정규화·사이트 주소·카카오톡 판별·인증 데이터 접근)
+        run: pnpm exec vitest run tests/unit/email.test.js tests/unit/appUrl.test.js tests/unit/appUrl-usage.test.js tests/unit/kakaoInApp.test.js tests/unit/authData.test.js
+
       - name: Smoke — 홈·뉴스·스케줄 렌더 + 콘솔 에러 0 (런타임 깨짐 검출)
         run: pnpm exec playwright test --project=chromium tests/e2e/public-home.spec.js tests/e2e/public-news.spec.js tests/e2e/public-schedule.spec.js tests/e2e/smoke.spec.js
 
