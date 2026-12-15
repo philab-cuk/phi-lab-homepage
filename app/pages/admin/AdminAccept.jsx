@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
 import { redeemInvite } from '../../lib/authData'
 import { appUrl } from '../../lib/appUrl'
+import { useKakaoExternalRedirect } from '../../lib/useKakaoExternalRedirect'
+import KakaoExternalNotice from '../../components/admin/KakaoExternalNotice'
 
 const ERROR_KO = {
   not_authenticated: '로그인이 필요합니다.',
@@ -28,6 +30,9 @@ export default function AdminAccept() {
   // 충돌하므로 로그인 시점엔 쿼리를 빼고 토큰을 sessionStorage 로 넘긴다.
   const token = params.get('token') || sessionStorage.getItem('pending_invite_token')
   const { isAuthenticated, user, signInWithGoogle, loading, refreshProfile, signOut } = useAuth()
+  // 카카오톡 인앱 브라우저 + 로그인 전이면 토큰이 든 현재 주소로 기본 브라우저를 연다 (B2).
+  // 이미 로그인된 상태면 구글 로그인 없이 등록할 수 있으므로 넘기지 않는다.
+  const kakao = useKakaoExternalRedirect(!loading && !isAuthenticated)
   const [status, setStatus] = useState('idle') // idle | redeeming | success | error
   const [message, setMessage] = useState(null)
   const [result, setResult] = useState(null)
@@ -53,6 +58,8 @@ export default function AdminAccept() {
       setStatus('success')            // 반영이 끝난 뒤에 "Admin 으로 이동" 노출
     })
   }, [loading, isAuthenticated, token, status, refreshProfile])
+
+  if (kakao.active) return <KakaoExternalNotice externalUrl={kakao.externalUrl} />
 
   if (!token) {
     return <Shell><h1 style={{ fontSize: '1.5rem' }}>초대 수락</h1><p style={{ color: '#b00' }}>초대 토큰이 없습니다. 받은 링크를 다시 확인하세요.</p></Shell>

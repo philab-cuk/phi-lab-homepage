@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
 import { appUrl } from '../../lib/appUrl'
+import { useKakaoExternalRedirect } from '../../lib/useKakaoExternalRedirect'
+import KakaoExternalNotice from '../../components/admin/KakaoExternalNotice'
 
 export default function AdminLogin() {
   const { isWhitelisted, signIn, signInWithGoogle, loading } = useAuth()
@@ -13,6 +15,9 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  // 카카오톡 인앱 브라우저면 현재 주소로 기본 브라우저를 연다 (B2). 화이트리스트 사용자는
+  // 바로 아래에서 admin 으로 이동하므로 넘기지 않는다. 훅이라 조건부 반환보다 앞에 둔다.
+  const kakao = useKakaoExternalRedirect(!loading && !isWhitelisted)
 
   // 이미 로그인 + 화이트리스트인 경우에만 admin 으로 보낸다.
   // (인증만 되고 권한 없는 limbo 계정은 여기서 다른 계정으로 재로그인할 수 있어야
@@ -20,6 +25,8 @@ export default function AdminLogin() {
   if (!loading && isWhitelisted) {
     return <Navigate to={from} replace />
   }
+
+  if (kakao.active) return <KakaoExternalNotice externalUrl={kakao.externalUrl} />
 
   async function handleSubmit(e) {
     e.preventDefault()
