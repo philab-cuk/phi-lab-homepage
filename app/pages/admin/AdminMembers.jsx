@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { appUrl } from '../../lib/appUrl'
+import { normalizeEmail } from '../../lib/email'
 import { PageHeader, Button, Table, Modal, Field, TextInput, TextArea, Select, ErrorBanner, useConfirm, useDeleteMode } from '../../components/admin/AdminUI'
 import AdminRoles from './AdminRoles'
 
@@ -82,7 +83,7 @@ export default function AdminMembers() {
   }
   // 초대 발급 코어: 멤버 이메일로 researcher 초대 1건 생성 → 토큰 반환. (같은 이메일 기존 활성 초대는 DB 트리거가 자동 만료)
   async function createInviteForEmail(email) {
-    const e = norm(email)
+    const e = normalizeEmail(email)
     if (!e) throw new Error('멤버 이메일을 먼저 입력·저장한 뒤 초대 링크를 만들 수 있습니다.')
     const { data, error } = await supabase.from('invites')
       .insert({ intended_email: e, role: 'researcher', created_by: user?.email })
@@ -132,7 +133,7 @@ export default function AdminMembers() {
   }
 
   // ── Invites 탭 (초대 현황 표) ──
-  const memberNameByEmail = (email) => { const m = rows.find(r => norm(r.email) === norm(email)); return m ? (m.name_ko || m.name) : null }
+  const memberNameByEmail = (email) => { const m = rows.find(r => normalizeEmail(r.email) === normalizeEmail(email)); return m ? (m.name_ko || m.name) : null }
   async function copyToken(token) {
     await writeClipboard(inviteLinkFor(token))
     setCopiedToken(token); setTimeout(() => setCopiedToken(t => (t === token ? null : t)), 2000)
@@ -168,15 +169,14 @@ export default function AdminMembers() {
   }
 
   // 멤버 연결 상태: 이메일없음 / 초대 전 / 초대 대기 / 연결됨(가입완료).
-  const norm = (e) => (e || '').trim().toLowerCase()
   function activeInviteFor(email) {
-    const e = norm(email)
-    return invites.find(i => norm(i.intended_email) === e && !i.used_at && new Date(i.expires_at) > new Date()) || null
+    const e = normalizeEmail(email)
+    return invites.find(i => normalizeEmail(i.intended_email) === e && !i.used_at && new Date(i.expires_at) > new Date()) || null
   }
   function memberStatus(m) {
-    const email = norm(m?.email)
+    const email = normalizeEmail(m?.email)
     if (!email) return { key: 'no-email', label: '이메일 없음', color: '#999' }
-    if (accounts.some(a => norm(a.email) === email)) return { key: 'linked', label: '연결됨', color: '#080' }
+    if (accounts.some(a => normalizeEmail(a.email) === email)) return { key: 'linked', label: '연결됨', color: '#080' }
     if (activeInviteFor(email)) return { key: 'pending', label: '초대 대기', color: '#06c' }
     return { key: 'not-invited', label: '초대 전', color: '#a60' }
   }
@@ -219,6 +219,7 @@ export default function AdminMembers() {
     try {
       const payload = {
         ...edit,
+        email: normalizeEmail(edit.email) || null,
         research_interests: typeof edit.research_interests === 'string' ? arrSplit(edit.research_interests) : edit.research_interests,
         service: typeof edit.service === 'string' ? arrSplit(edit.service) : edit.service,
       }
