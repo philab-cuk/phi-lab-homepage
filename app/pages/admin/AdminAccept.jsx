@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
-import { supabase } from '../../lib/supabase'
+import { redeemInvite } from '../../lib/authData'
 
 const ERROR_KO = {
   not_authenticated: '로그인이 필요합니다.',
@@ -26,7 +26,7 @@ export default function AdminAccept() {
   // 구글 OAuth 복귀 시 Supabase 가 #access_token 을 붙이는데, ?token= 쿼리와
   // 충돌하므로 로그인 시점엔 쿼리를 빼고 토큰을 sessionStorage 로 넘긴다.
   const token = params.get('token') || sessionStorage.getItem('pending_invite_token')
-  const { isAuthenticated, user, signInWithGoogle, loading } = useAuth()
+  const { isAuthenticated, user, signInWithGoogle, loading, refreshProfile, signOut } = useAuth()
   const [status, setStatus] = useState('idle') // idle | redeeming | success | error
   const [message, setMessage] = useState(null)
   const [result, setResult] = useState(null)
@@ -40,17 +40,18 @@ export default function AdminAccept() {
   useEffect(() => {
     if (loading || !isAuthenticated || !token || status !== 'idle') return
     setStatus('redeeming')
-    supabase.rpc('redeem_invite', { invite_token: token }).then(({ data, error }) => {
+    redeemInvite(token).then(async ({ data, error }) => {
       sessionStorage.removeItem('pending_invite_token')
       if (error) {
         setStatus('error')
         setMessage(ERROR_KO[error.message] || error.message)
-      } else {
-        setStatus('success')
-        setResult(data)
+        return
       }
+      await refreshProfile()          // B1: 방금 등록된 화이트리스트를 화면 상태에 반영
+      setResult(data)
+      setStatus('success')            // 반영이 끝난 뒤에 "Admin 으로 이동" 노출
     })
-  }, [loading, isAuthenticated, token, status])
+  }, [loading, isAuthenticated, token, status, refreshProfile])
 
   if (!token) {
     return <Shell><h1 style={{ fontSize: '1.5rem' }}>초대 수락</h1><p style={{ color: '#b00' }}>초대 토큰이 없습니다. 받은 링크를 다시 확인하세요.</p></Shell>
@@ -90,7 +91,7 @@ export default function AdminAccept() {
       {status === 'error' && (
         <>
           <div style={{ background: '#fee', border: '1px solid #fcc', color: '#900', padding: '0.6rem 0.8rem', marginBottom: '1rem' }}>{message}</div>
-          <button onClick={async () => { await supabase.auth.signOut(); window.location.reload() }} style={{ padding: '0.5rem 1rem', cursor: 'pointer', border: '1px solid #ccc', background: '#fff' }}>
+          <button onClick={async () => { await signOut(); window.location.reload() }} style={{ padding: '0.5rem 1rem', cursor: 'pointer', border: '1px solid #ccc', background: '#fff' }}>
             다른 계정으로 로그인
           </button>
         </>
