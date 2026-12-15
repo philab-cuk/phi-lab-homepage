@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
+import { appUrl } from '../../lib/appUrl'
 import { PageHeader, Button, Table, Modal, Field, TextInput, TextArea, Select, ErrorBanner, useConfirm, useDeleteMode } from '../../components/admin/AdminUI'
 import AdminRoles from './AdminRoles'
 
@@ -74,7 +75,7 @@ export default function AdminMembers() {
   // 멤버 중심 초대(모든 초대의 정본): 이 멤버의 저장된 이메일로 researcher 초대 링크 발급.
   // 링크로 로그인하면 admin_users 화이트리스트 등록 + 이메일 일치로 이 멤버에 자동 연결.
   // 권한 승격(admin/professor)은 가입 후 Users 화면에서. (여긴 멤버 연결 전용)
-  const inviteLinkFor = (token) => `${window.location.origin}/admin/accept?token=${token}`
+  const inviteLinkFor = (token) => appUrl(`/admin/accept?token=${token}`)
   async function writeClipboard(link) {
     try { await navigator.clipboard.writeText(link) }
     catch { window.prompt('이 링크를 복사해 전달하세요:', link) }

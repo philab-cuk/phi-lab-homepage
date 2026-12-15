@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
+import { appUrl } from '../../lib/appUrl'
 
 export default function AdminLogin() {
   const { isWhitelisted, signIn, signInWithGoogle, loading } = useAuth()
@@ -78,7 +79,7 @@ export default function AdminLogin() {
 
       <button
         type="button"
-        onClick={() => signInWithGoogle(window.location.origin + (location.state?.from?.pathname ? location.state.from.pathname : '/admin'))}
+        onClick={() => signInWithGoogle(appUrl(from))}
         style={{ width: '100%', padding: '0.5rem 1rem', background: '#fff', color: '#222', border: '1px solid #ccc', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
       >
         <span style={{ fontWeight: 'bold', color: '#4285F4' }}>G</span> Google 로 로그인

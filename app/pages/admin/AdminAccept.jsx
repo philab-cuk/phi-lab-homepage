@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
 import { redeemInvite } from '../../lib/authData'
+import { appUrl } from '../../lib/appUrl'
 
 const ERROR_KO = {
   not_authenticated: '로그인이 필요합니다.',
@@ -33,7 +34,7 @@ export default function AdminAccept() {
 
   function startGoogle() {
     if (token) sessionStorage.setItem('pending_invite_token', token)
-    const acceptUrl = window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '') + '/admin/accept'
+    const acceptUrl = appUrl('/admin/accept')
     signInWithGoogle(acceptUrl)
   }
 
