@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- context 모듈(Provider + useAuth 훅), Fast Refresh 대상 아님 */
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { fetchAdminProfile } from '../lib/authData'
 
 const AuthContext = createContext(null)
 
@@ -47,11 +48,7 @@ export function AuthProvider({ children }) {
     setLoading(true)
     setProfileError(null)
 
-    supabase
-      .from('admin_users')
-      .select('email, role, display_name')
-      .eq('email', userEmail)
-      .maybeSingle()
+    fetchAdminProfile(userEmail)
       .then(({ data, error }) => {
         if (cancelled) return
         if (error) setProfileError(error)
@@ -60,6 +57,18 @@ export function AuthProvider({ children }) {
       })
 
     return () => { cancelled = true }
+  }, [userEmail])
+
+  // 초대 수락처럼 "이메일은 그대로인데 화이트리스트가 바뀐" 순간에만 명시적으로 부른다.
+  // loading 은 건드리지 않는다 — loading=true 가 되면 ProtectedRoute 가 admin 트리를
+  // 언마운트해 작성 중인 창이 닫히는 문제(위 주석)가 재발한다.
+  const refreshProfile = useCallback(async () => {
+    if (!userEmail) return null
+    const { data, error } = await fetchAdminProfile(userEmail)
+    if (error) { setProfileError(error); return null }
+    setProfileError(null)
+    setProfile(data ?? null)
+    return data ?? null
   }, [userEmail])
 
   const signIn = (email, password) =>
@@ -92,6 +101,7 @@ export function AuthProvider({ children }) {
     signIn,
     signInWithGoogle,
     signOut,
+    refreshProfile,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

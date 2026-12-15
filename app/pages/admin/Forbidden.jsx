@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useAuth } from '../../contexts/AuthContext'
+import { appUrl } from '../../lib/appUrl'
 
 export default function Forbidden() {
   const { user, signOut } = useAuth()
@@ -14,7 +15,7 @@ export default function Forbidden() {
       </p>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <button
-          onClick={async () => { await signOut(); window.location.href = '/admin/login' }}
+          onClick={async () => { await signOut(); window.location.href = appUrl('/admin/login') }}
           style={{ padding: '0.4rem 0.8rem', background: '#222', color: '#fff', border: 'none', cursor: 'pointer' }}
         >
           다른 계정으로 로그인
