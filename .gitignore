@@ -29,8 +29,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Claude Code local settings (per-machine)
-.claude/settings.local.json
+# Claude Code local folder (per-machine settings + workspace/task 문서)
+.claude/
 
 # react-router framework build
 build/

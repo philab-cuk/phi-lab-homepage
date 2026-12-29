@@ -6,13 +6,13 @@
         "@playwright/mcp@latest"
       ]
     },
-    "supabase-phi-lab-homepage-cuk": {
+    "supabase-phi-lab-homepage-readonly": {
       "type": "http",
-      "url": "https://mcp.supabase.com/mcp?project_ref=eukfhgiuytxxbikmhkoi"
+      "url": "https://mcp.supabase.com/mcp?project_ref=eukfhgiuytxxbikmhkoi&read_only=true&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
     },
-    "supabase-phi-lab-homepage-ptw": {
+    "supabase-phi-lab-homepage-full": {
       "type": "http",
-      "url": "https://mcp.supabase.com/mcp?project_ref=qtzmsjgismpxxtwgzfmp"
+      "url": "https://mcp.supabase.com/mcp?project_ref=eukfhgiuytxxbikmhkoi&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
     }
   }
 }
