@@ -57,6 +57,33 @@ mock supabase 로 DB row → 화면 JSON 변환만 검증. 파일: tests/unit/pu
 | U2-stub-1 | supabase env 미설정 stub 체이너블 + 공개 fetch* 생존 (QA버그5 회귀) | 🟢 |
 | U2-base-1 | withBase/resized (외부 URL/base prefix/IMAGE_TRANSFORM 플래그) | 🟢 |
 
+## U3 — 초대·로그인 순수 로직·데이터 접근 — 20셀
+
+> 2026-12-15 초대 토큰 로그인 버그 수정(브랜치 `fix/invite-login-flow`)에서 추가. 모두 DB 없이 실행되며 CI 에 포함.
+
+| 셀 | 시나리오 | 상태 |
+|---|---|---|
+| U3-email-1 | normalizeEmail: 앞뒤 공백 제거 + 소문자 (`tests/unit/email.test.js`) | 🟢 |
+| U3-email-2 | normalizeEmail: 이미 정규화된 값은 그대로 | 🟢 |
+| U3-email-3 | normalizeEmail: 빈 문자열·공백만 → '' | 🟢 |
+| U3-email-4 | normalizeEmail: null·undefined → '' | 🟢 |
+| U3-url-1 | buildAppUrl: 기본 경로 / + 쿼리 포함 경로 (`tests/unit/appUrl.test.js`) | 🟢 |
+| U3-url-2 | buildAppUrl: 하위 경로 배포(끝 슬래시 있음) | 🟢 |
+| U3-url-3 | buildAppUrl: 하위 경로 배포(끝 슬래시 없음) | 🟢 |
+| U3-url-4 | buildAppUrl: 슬래시 없이 시작하는 경로 | 🟢 |
+| U3-url-5 | buildAppUrl: 기본 경로 값 없음 | 🟢 |
+| U3-url-6 | appUrl: window.location.origin + BASE_URL | 🟢 |
+| U3-url-7a | 사용처 검사: window.location.origin 은 app/lib/appUrl.js 에서만 (`tests/unit/appUrl-usage.test.js`) | 🟢 |
+| U3-url-7b | 사용처 검사: 사이트 경로 문자열을 window.location.href 에 직접 대입 금지 | 🟢 |
+| U3-kakao-1 | isKakaoInApp: 안드로이드 카카오톡 식별값 → true (`tests/unit/kakaoInApp.test.js`) | 🟢 |
+| U3-kakao-2 | isKakaoInApp: iOS 카카오톡 식별값 → true | 🟢 |
+| U3-kakao-3 | isKakaoInApp: 데스크톱 크롬·사파리·엣지, 안드로이드 크롬, iOS 사파리, 삼성 인터넷 → false | 🟢 |
+| U3-kakao-4 | isKakaoInApp: '', undefined, null → false | 🟢 |
+| U3-kakao-5 | kakaoExternalOpenUrl: 토큰 포함 주소 전체 인코딩 | 🟢 |
+| U3-auth-1 | fetchAdminProfile: admin_users select/eq/maybeSingle 순서·인자, 응답 그대로 (`tests/unit/authData.test.js`) | 🟢 |
+| U3-auth-2 | fetchAdminProfile: 화이트리스트 밖 data=null 그대로 | 🟢 |
+| U3-auth-3·4 | redeemInvite: rpc('redeem_invite', { invite_token }) 호출, 정상·오류 응답 그대로 | 🟢 |
+
 ## I1 — 콘텐츠 테이블 RLS — 역할×CRUD (거부 케이스 포함)
 
 파일: tests/integration/rls-content.test.js. 기대: 사이트 콘텐츠는 A 읽기/E 쓰기, news·posts 는 A published 읽기 + R 본인 글.
@@ -158,11 +185,11 @@ mock supabase 로 DB row → 화면 JSON 변환만 검증. 파일: tests/unit/pu
 | E2-guard-2 | outsider 로그인 → whitelist 아님 Forbidden 분기 | ⬜ |
 | E2-guard-3 | R 이 editor 전용 7라우트 접근 → Forbidden (전 라우트) | ⬜ |
 | E2-guard-4 | ProtectedRoute 의 Forbidden 3분기 각각 재현 | ⬜ |
-| E2-accept-1 | 초대 수락: 로그인 상태에서 ?token= 접근 → redeem → 등록 (비번 로그인 우회 경로) | ⬜ |
+| E2-accept-1 | 초대 수락: 로그인 상태에서 ?token= 접근 → redeem → 등록 (비번 로그인 우회 경로). 수락 직후 "Admin 으로 이동" 시 새로고침 없이 대시보드 진입까지 확인 (`tests/e2e/admin-invite-accept.spec.js`, chromium·webkit) | 🟢 (2026-12-15, 수정 전 🔴 → 발견 버그 B2) |
 | E2-accept-2 | 구글 OAuth 버튼 경로 | 🚫 로컬 e2e 불가 — 운영 반영 후 수동 체크 항목 |
 | E2-logout-1 | 로그아웃 → /admin 재접근 시 login | ⬜ |
 
-## E3 — admin CRUD 왕복 e2e — 11셀
+## E3 — admin CRUD 왕복 e2e — 12셀
 
 | 셀 | 시나리오 | 상태 |
 |---|---|---|
@@ -177,6 +204,7 @@ mock supabase 로 DB row → 화면 JSON 변환만 검증. 파일: tests/unit/pu
 | E3-ord-1 | E: 재정렬(display_order) → 공개 순서 반영 | ⬜ |
 | E3-del-1 | 삭제 모드 OFF 땐 삭제 불가, ON 후 삭제 동작 | ⬜ |
 | E3-form-1 | 폼 방어: 필수 필드 누락 거부, 특수문자·HTML 태그 이스케이프(스크립트 미실행) | ⬜ |
+| E3-member-email-1 | E: Members 에서 대문자 섞인 이메일로 멤버 저장 → DB 에 소문자로 저장 (`tests/e2e/admin-member-email.spec.js`, chromium) | 🟢 (2026-12-15, 수정 전 🔴 → 발견 버그 B4) |
 
 ## E4 — admin 페이지 스모크 + 나머지 편집 UI — 10셀
 
@@ -193,6 +221,17 @@ mock supabase 로 DB row → 화면 JSON 변환만 검증. 파일: tests/unit/pu
 | E4-prof-2 | Professor 편집 → 공개 반영 | ⬜ |
 | E4-photo-1 | My Profile 사진 파일 업로드 → storage 저장·카드 표시 | ⬜ |
 
+## E5 — 카카오톡 인앱 브라우저 — 4셀
+
+> 2026-12-15 추가. 브라우저 식별값(user agent)만 바꿔 흉내 내므로 chromium 전용. 실제 카카오톡 앱 확인은 실기기 수동 항목.
+
+| 셀 | 시나리오 | 상태 |
+|---|---|---|
+| E5-kakao-1 | 카카오톡 식별값 + /admin/accept?token= → 안내 화면, "다시 시도" 링크 = kakaotalk://web/openExternal?url=(토큰 포함 현재 주소) (`tests/e2e/kakao-inapp.spec.js`) | 🟢 (수정 전 🔴 → 발견 버그 B3) |
+| E5-kakao-2 | 카카오톡 식별값 + /admin/login → 같은 안내 | 🟢 (수정 전 🔴 → 발견 버그 B3) |
+| E5-kakao-3 | 일반 식별값 + /admin/accept → 안내 없음, 기존 구글 로그인 버튼 그대로 | 🟢 |
+| E5-kakao-real | 실제 카카오톡(안드로이드·iOS)에서 기본 브라우저 열림 + 토큰 유지 + 구글 로그인 완료 | 🚫 로컬 e2e 불가 — 실기기 수동 체크 항목 |
+
 ## 마감 게이트 (docs/test-plan.md 5절)
 
 - [ ] 전 셀 🟢 (🚫 제외)
@@ -206,3 +245,8 @@ mock supabase 로 DB row → 화면 JSON 변환만 검증. 파일: tests/unit/pu
 | # | 발견 셀/경위 | 내용 | 상태 |
 |---|---|---|---|
 | B1 | e2e 스모크 구축 중 | .env.local 활성 URL 이 낡은 LAN IP(192.168.1.19) → 전 페이지 "Loading…" 멈춤. 127.0.0.1 로 교체 | 🔧 (env 파일 수정, 커밋 대상 아님) |
+| B2 | E2-accept-1 (2026-12-15) | 초대 수락 직후 "Admin 으로 이동" 시 "접근 권한 없음". AuthContext 가 이메일이 바뀔 때만 화이트리스트를 조회해 redeem 결과가 반영 안 됨 → refreshProfile 추가 | 🔧 수정 완료 (`fix/invite-login-flow`, 머지 전) |
+| B3 | E5-kakao (2026-12-15) | 카카오톡 인앱 브라우저에서 구글 로그인 차단(웹뷰 정책)·브라우저 이동 시 토큰 유실 → 수락·로그인 페이지를 토큰 포함 주소로 기본 브라우저에 넘김 | 🔧 수정 완료 (`fix/invite-login-flow`, 머지 전, 실기기 확인 대기) |
+| B4 | E3-member-email-1 (2026-12-15) | Members 이메일이 입력 대소문자 그대로 저장 → RLS 본인 수정·My Profile 조회 불일치 → 저장 시 normalizeEmail | 🔧 수정 완료 (`fix/invite-login-flow`, 머지 전) |
+| B5 | U3-url-7 (2026-12-15) | 사이트 절대 주소 생성 4곳 중 3곳이 BASE_URL 누락(기본 경로 / 에선 증상 없음) → appUrl 로 통일 | 🔧 수정 완료 (`fix/invite-login-flow`, 머지 전) |
+| B6 | E1-home-1·smoke 기준선 (2026-12-15) | 로컬 DB 의 기관 로고·프로필 사진 URL 이 낡은 LAN IP(http://192.168.1.19:54321/...) 절대주소로 저장 → 다른 네트워크에서 이미지 요청이 멈춰 홈 load 미완료, 두 테스트 시간 초과 | 🔴 미해결 (로컬 데이터, 코드 버그 아님. 초대 로그인 작업 범위 밖) |
