@@ -1,5 +1,84 @@
 [
   {
+    "id": "her2027-item-coverage-sac",
+    "title": "Training-Set Item Coverage and Adverse Event Seriousness Classification: Comparing LLMs with TF-IDF-Based Supervised Models",
+    "authors": [
+      {
+        "name": "Her JS"
+      },
+      {
+        "name": "Yoo JW"
+      },
+      {
+        "name": "Park JY"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "ACM SAC 2027",
+    "venueDetails": "Main Track (Accepted)",
+    "year": 2027,
+    "category": "article"
+  },
+  {
+    "id": "929c03da-82c9-4406-8aea-dfeaeb540751",
+    "title": "Sensitivity of Disproportionality Estimates to Deduplication Strategies in the FDA Adverse Event Reporting System: A Comparative Methods Study",
+    "authors": [
+      {
+        "name": "Her JS"
+      },
+      {
+        "name": "Han JH"
+      },
+      {
+        "name": "Yoon JH"
+      },
+      {
+        "name": "Park WJ"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true,
+        "isCoCorrespond": true
+      }
+    ],
+    "venue": "Drug Safety",
+    "date": "2026-12-12",
+    "year": 2026,
+    "doi": "10.1007/s40264-026-01761-8",
+    "url": "https://link.springer.com/article/10.1007/s40264-026-01761-8",
+    "category": "article",
+    "impactFactor": 5.9,
+    "jcrRank": "Q1 (상위 7.67%)",
+    "jcrYear": 2025
+  },
+  {
+    "id": "b68a968a-e573-459a-8cc0-ba3752355236",
+    "title": "AI-Assisted Oncology Adverse Event Capture and Ambient-AI-Enabled Documentation: A Structured Narrative Review of Validation Evidence and Provenance Requirements",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true,
+        "isCoCorrespond": true
+      },
+      {
+        "name": "Yoo JW"
+      }
+    ],
+    "venue": "Journal of Clinical Medicine",
+    "date": "2026.12.10",
+    "year": 2026,
+    "doi": "10.3390/jcm15249689",
+    "url": "https://www.mdpi.com/2077-0383/15/24/9689",
+    "category": "article",
+    "featured": true,
+    "impactFactor": 3.3,
+    "jcrRank": "Q1 (상위 19.9%)",
+    "jcrYear": 2025
+  },
+  {
     "id": "lee2026-gaming-depression",
     "title": "Concurrent Associations of Gaming Time and Problematic Gaming with Depressive Symptoms in Children and Adolescents: A Three-Wave Cohort Study with Complementary Machine Learning Classification",
     "authors": [
@@ -11,15 +90,19 @@
       },
       {
         "name": "Kim HJ",
-        "isPi": true
+        "isPi": true,
+        "isCoCorrespond": true
       }
     ],
     "venue": "Healthcare",
     "venueDetails": "14(19), 3315",
+    "date": "2026.10.05",
     "year": 2026,
     "doi": "10.3390/healthcare14193315",
     "url": "https://doi.org/10.3390/healthcare14193315",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 3.4,
+    "jcrYear": 2025
   },
   {
     "id": "choo2026-covid-screening",
@@ -45,14 +128,20 @@
       },
       {
         "name": "Kim HJ",
-        "isPi": true
+        "isPi": true,
+        "isCoCorrespond": true
       }
     ],
     "venue": "JMIR AI",
     "venueDetails": "5(1), e54956",
+    "date": "2026.01.01",
     "year": 2026,
+    "doi": "10.2196/54956",
     "url": "https://ai.jmir.org/2026/1/e54956/",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 6.1,
+    "jcrRank": "Q1 (상위 10.8%)",
+    "jcrYear": 2025
   },
   {
     "id": "kim2025-capecitabine-tnbc",
@@ -76,9 +165,13 @@
       }
     ],
     "venue": "Clinical Breast Cancer",
+    "venueDetails": "25(4), e431–e439.e4",
+    "date": "2025.01",
     "year": 2025,
     "url": "https://pubmed.ncbi.nlm.nih.gov/39909791/",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 2.7,
+    "jcrYear": 2025
   },
   {
     "id": "jeon2024-neuroendocrine",
@@ -112,9 +205,13 @@
     ],
     "venue": "Cancer Treatment and Research Communications",
     "venueDetails": "Article 100857",
+    "date": "2024.12",
     "year": 2024,
     "url": "https://www.sciencedirect.com/science/article/pii/S2468294224000698",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 3.5,
+    "jcrRank": "Q2",
+    "jcrYear": 2025
   },
   {
     "id": "kim2024-fasttrack-faers",
@@ -135,9 +232,12 @@
     ],
     "venue": "Pharmacoepidemiology and Drug Safety",
     "venueDetails": "33(11), e70043",
+    "date": "2024.11",
     "year": 2024,
     "url": "https://pubmed.ncbi.nlm.nih.gov/39533148/",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 2.6,
+    "jcrYear": 2025
   },
   {
     "id": "kim2024-trastuzumab-hepatobiliary",
@@ -158,9 +258,13 @@
     ],
     "venue": "Scientific Reports",
     "venueDetails": "14(1), 19587",
+    "date": "2024.08",
     "year": 2024,
     "url": "https://www.nature.com/articles/s41598-024-69614-x",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.9,
+    "jcrRank": "Q1",
+    "jcrYear": 2025
   },
   {
     "id": "kang2024-charm-cohort",
@@ -191,10 +295,13 @@
     ],
     "venue": "Breast Cancer",
     "venueDetails": "31(3), 467–475",
+    "date": "2024.03",
     "year": 2024,
     "doi": "10.1007/s12282-024-01559-5",
     "url": "https://link.springer.com/article/10.1007/s12282-024-01559-5",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 3.7,
+    "jcrYear": 2025
   },
   {
     "id": "kim2024-traffic-medinfo",
@@ -223,9 +330,11 @@
         "name": "Park YH"
       }
     ],
-    "venue": "MEDINFO 2023 — The Future Is Accessible (IOS Press)",
-    "venueDetails": "pp. 1566–1567",
+    "venue": "Studies in Health Technology and Informatics",
+    "venueDetails": "310:1566–1567 (MEDINFO 2023)",
+    "date": "2024.01.25",
     "year": 2024,
+    "doi": "10.3233/SHTI231296",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38269748/",
     "category": "article"
   },
@@ -258,9 +367,12 @@
     ],
     "venue": "Cancer Research and Treatment",
     "venueDetails": "56(1), 125",
+    "date": "2024.01",
     "year": 2024,
     "url": "https://pubmed.ncbi.nlm.nih.gov/37669709/",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.2,
+    "jcrYear": 2025
   },
   {
     "id": "kang2023-endocrine-symptoms",
@@ -291,10 +403,14 @@
     ],
     "venue": "Therapeutic Advances in Medical Oncology",
     "venueDetails": "15, 17588359231189421",
+    "date": "2023.08",
     "year": 2023,
     "doi": "10.1177/17588359231189421",
     "url": "https://journals.sagepub.com/doi/10.1177/17588359231189421",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.1,
+    "jcrRank": "Q2",
+    "jcrYear": 2025
   },
   {
     "id": "choe2023-active-pv-framework",
@@ -325,9 +441,13 @@
     ],
     "venue": "Drug Safety",
     "venueDetails": "46(7), 647–660",
+    "date": "2023.05",
     "year": 2023,
     "url": "https://pubmed.ncbi.nlm.nih.gov/37243963/",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 5.9,
+    "jcrRank": "Q1 (상위 7.67%)",
+    "jcrYear": 2025
   },
   {
     "id": "kim2023-rwd-brain-mets",
@@ -362,10 +482,14 @@
       }
     ],
     "venue": "Journal of Medical Internet Research",
+    "date": "2023.03",
     "year": 2023,
     "doi": "10.2196/43359",
     "url": "https://doi.org/10.2196/43359",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 8.2,
+    "jcrRank": "Q1 (상위 4.1%)",
+    "jcrYear": 2025
   },
   {
     "id": "lee2022-hla-adr",
@@ -396,10 +520,14 @@
     ],
     "venue": "Clinical and Translational Allergy",
     "venueDetails": "12(1), e12098",
+    "date": "2022.01",
     "year": 2022,
     "doi": "10.1002/clt2.12098",
     "url": "https://onlinelibrary.wiley.com/doi/10.1002/clt2.12098",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.2,
+    "jcrRank": "Q2",
+    "jcrYear": 2025
   },
   {
     "id": "kim2021-tnbc-cdw",
@@ -432,9 +560,44 @@
     ],
     "venue": "Cancers",
     "venueDetails": "13(22), 5835",
+    "date": "2021.11",
     "year": 2021,
     "url": "https://www.mdpi.com/2072-6694/13/22/5835",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.8,
+    "jcrRank": "Q2 (상위 27.6%)",
+    "jcrYear": 2025
+  },
+  {
+    "id": "lee2020-hla-rule-based",
+    "title": "Extracting structured genotype information from free-text HLA reports using a rule-based approach",
+    "authors": [
+      {
+        "name": "Lee KH"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      },
+      {
+        "name": "Kim YJ"
+      },
+      {
+        "name": "Kim JH"
+      },
+      {
+        "name": "Song EY"
+      }
+    ],
+    "venue": "Journal of Korean Medical Science",
+    "venueDetails": "35(12)",
+    "date": "2020.03",
+    "year": 2020,
+    "url": "https://ir.ymlib.yonsei.ac.kr/bitstream/22282913/134616/1/T012858.pdf",
+    "category": "article",
+    "impactFactor": 3.2,
+    "jcrRank": "Q1",
+    "jcrYear": 2025
   },
   {
     "id": "kim2020-cgdm",
@@ -462,36 +625,13 @@
     ],
     "venue": "Scientific Reports",
     "venueDetails": "10(1), 1–13",
+    "date": "2020.01",
     "year": 2020,
     "url": "https://www.nature.com/articles/s41598-020-58088-2",
-    "category": "article"
-  },
-  {
-    "id": "lee2020-hla-rule-based",
-    "title": "Extracting structured genotype information from free-text HLA reports using a rule-based approach",
-    "authors": [
-      {
-        "name": "Lee KH"
-      },
-      {
-        "name": "Kim HJ",
-        "isPi": true
-      },
-      {
-        "name": "Kim YJ"
-      },
-      {
-        "name": "Kim JH"
-      },
-      {
-        "name": "Song EY"
-      }
-    ],
-    "venue": "Journal of Korean Medical Science",
-    "venueDetails": "35(12)",
-    "year": 2020,
-    "url": "https://ir.ymlib.yonsei.ac.kr/bitstream/22282913/134616/1/T012858.pdf",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 4.9,
+    "jcrRank": "Q1",
+    "jcrYear": 2025
   },
   {
     "id": "cho2013-chemotherapy-cap",
@@ -525,9 +665,74 @@
     ],
     "venue": "International Journal of Medical Informatics",
     "venueDetails": "82(6), 504–513",
+    "date": "2013.06",
     "year": 2013,
     "url": "https://www.sciencedirect.com/science/article/abs/pii/S1386505613000245",
-    "category": "article"
+    "category": "article",
+    "impactFactor": 5,
+    "jcrRank": "Q1",
+    "jcrYear": 2025
+  },
+  {
+    "id": "c5b0a4b3-5f8c-45ab-8238-6ddc340f7ae3",
+    "title": "BMI, Endocrine Therapy Continuation, and Long-Term Outcomes from the MOMENTUM Korean Real-World Cohort",
+    "authors": [
+      {
+        "name": "Kim HJ"
+      },
+      {
+        "name": "Park KH"
+      },
+      {
+        "name": "Jeon YK"
+      },
+      {
+        "name": "Ahn HK"
+      },
+      {
+        "name": "Kim JY"
+      },
+      {
+        "name": "Shin J"
+      },
+      {
+        "name": "Ahn JS"
+      },
+      {
+        "name": "Jeon Y"
+      },
+      {
+        "name": "Chung S"
+      },
+      {
+        "name": "Cho Y"
+      },
+      {
+        "name": "Park YH"
+      }
+    ],
+    "venue": "ESMO 2026",
+    "venueDetails": "ePoster 1928eP · Annals of Oncology 37, S1169–S1170 (December 2026)",
+    "location": "IFEMA Madrid, Spain",
+    "date": "2026.10.23",
+    "year": 2026,
+    "url": "https://www.annalsofoncology.org/article/S0923-7534(26)03716-6/abstract",
+    "category": "international-presentation"
+  },
+  {
+    "id": "0835be67-c2df-4e7e-a192-18db2dbbc69e",
+    "title": "Big Data Are Not Research-Ready: Integrating Clinical Context and AI for Actionable Evidence",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "The 16th International Nursing Conference (INC 2026)",
+    "location": "Swiss Grand Hotel, Seoul, Korea",
+    "date": "2026.10.20",
+    "year": 2026,
+    "category": "international-presentation"
   },
   {
     "id": "yoon2026-aromatase-msk-asco",
@@ -547,9 +752,11 @@
       }
     ],
     "venue": "ASCO Breakthrough 2026",
+    "venueDetails": "J Clin Oncol 44(19_suppl):51",
     "location": "Raffles City Convention Centre, Singapore",
     "date": "June 24, 2026",
     "year": 2026,
+    "doi": "10.1200/JCO.2026.44.19_suppl.51",
     "category": "international-presentation"
   },
   {
@@ -587,7 +794,7 @@
     "title": "Body weight-associated differences in adverse drug reaction profiles of aromatase inhibitors: A real-world pharmacovigilance study using FAERS Database",
     "authors": [
       {
-        "name": "Yoon JW"
+        "name": "Yoon JH"
       },
       {
         "name": "Kim HJ",
@@ -598,97 +805,10 @@
       }
     ],
     "venue": "ISPOR Real-World Evidence Summit",
-    "location": "Tokyo, Japan",
+    "venueDetails": "RWD244 · Value in Health Regional Issues 49 (Suppl 1)",
+    "location": "Tokyo Prince Hotel, Tokyo, Japan",
     "date": "September 30, 2025",
     "year": 2025,
-    "category": "international-presentation"
-  },
-  {
-    "id": "kim2023-capecitabine-esmo",
-    "title": "Evaluating the Efficacy of Adjuvant Capecitabine in Triple Negative Breast Cancer Patients with Residual Disease: A Real-World Evidence Study",
-    "authors": [
-      {
-        "name": "Kim MJ"
-      },
-      {
-        "name": "Kim HJ",
-        "isPi": true
-      },
-      {
-        "name": "Kim JY"
-      },
-      {
-        "name": "Shin J"
-      },
-      {
-        "name": "Park YH"
-      }
-    ],
-    "venue": "ESMO 2023",
-    "location": "Madrid, Spain",
-    "date": "October 21, 2023",
-    "year": 2023,
-    "category": "international-presentation"
-  },
-  {
-    "id": "yoon2023-rwe-prescription-amia",
-    "title": "Real World Evidence Generation for Prescription Support Model of 4 Covid-19 Drugs Using Drug Labels Combined with FAERS Dataset",
-    "authors": [
-      {
-        "name": "Yoon J",
-        "coFirst": true
-      },
-      {
-        "name": "Kim HJ",
-        "isPi": true,
-        "coFirst": true
-      },
-      {
-        "name": "Lee K"
-      }
-    ],
-    "venue": "AMIA Clinical Informatics Conference",
-    "location": "Chicago, USA",
-    "date": "May 25, 2023",
-    "year": 2023,
-    "category": "international-presentation"
-  },
-  {
-    "id": "kim2023-traffic-medinfo-presentation",
-    "title": "Traffic Exposure and Breast Cancer Mortality by Area of Residence: Incorporating Clinical and Socioeconomic Data",
-    "authors": [
-      {
-        "name": "Kim HJ",
-        "isPi": true,
-        "coFirst": true
-      },
-      {
-        "name": "Cho S",
-        "coFirst": true
-      },
-      {
-        "name": "Shin S"
-      },
-      {
-        "name": "Lee SK"
-      },
-      {
-        "name": "Kim H"
-      },
-      {
-        "name": "Srinivasan S"
-      },
-      {
-        "name": "Subramanian SV"
-      },
-      {
-        "name": "Park YH"
-      }
-    ],
-    "venue": "MedInfo 2023",
-    "location": "Sydney, Australia",
-    "date": "July 8, 2023",
-    "year": 2023,
     "category": "international-presentation"
   },
   {
@@ -732,6 +852,71 @@
     "category": "international-presentation"
   },
   {
+    "id": "kim2023-capecitabine-esmo",
+    "title": "Evaluating the Efficacy of Adjuvant Capecitabine in Triple Negative Breast Cancer Patients with Residual Disease: A Real-World Evidence Study",
+    "authors": [
+      {
+        "name": "Kim MJ"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      },
+      {
+        "name": "Kim JY"
+      },
+      {
+        "name": "Shin J"
+      },
+      {
+        "name": "Park YH"
+      }
+    ],
+    "venue": "ESMO 2023",
+    "location": "Madrid, Spain",
+    "date": "October 21, 2023",
+    "year": 2023,
+    "category": "international-presentation"
+  },
+  {
+    "id": "kim2023-traffic-medinfo-presentation",
+    "title": "Traffic Exposure and Breast Cancer Mortality by Area of Residence: Incorporating Clinical and Socioeconomic Data",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true,
+        "coFirst": true
+      },
+      {
+        "name": "Cho S",
+        "coFirst": true
+      },
+      {
+        "name": "Shin S"
+      },
+      {
+        "name": "Lee SK"
+      },
+      {
+        "name": "Kim H"
+      },
+      {
+        "name": "Srinivasan S"
+      },
+      {
+        "name": "Subramanian SV"
+      },
+      {
+        "name": "Park YH"
+      }
+    ],
+    "venue": "MedInfo 2023",
+    "location": "Sydney, Australia",
+    "date": "July 8, 2023",
+    "year": 2023,
+    "category": "international-presentation"
+  },
+  {
     "id": "kim2023-fasttrack-medinfo",
     "title": "Is the Fast Track Safe? A Safety Evaluation of Covid-19 Drugs with Real-World Data",
     "authors": [
@@ -751,6 +936,29 @@
     "venue": "MedInfo 2023",
     "location": "Sydney, Australia",
     "date": "July 8, 2023",
+    "year": 2023,
+    "category": "international-presentation"
+  },
+  {
+    "id": "yoon2023-rwe-prescription-amia",
+    "title": "Real World Evidence Generation for Prescription Support Model of 4 Covid-19 Drugs Using Drug Labels Combined with FAERS Dataset",
+    "authors": [
+      {
+        "name": "Yoon J",
+        "coFirst": true
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true,
+        "coFirst": true
+      },
+      {
+        "name": "Lee K"
+      }
+    ],
+    "venue": "AMIA Clinical Informatics Conference",
+    "location": "Chicago, USA",
+    "date": "May 25, 2023",
     "year": 2023,
     "category": "international-presentation"
   },
@@ -937,6 +1145,160 @@
     "category": "international-presentation"
   },
   {
+    "id": "kim2026-genai-fundamentals-nursing-ksfn",
+    "title": "The Role and Expansion of Fundamentals of Nursing in the Era of Generative AI: From Nursing Practice to Knowledge Representation and Research Design",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Fundamentals of Nursing Winter Conference",
+    "venueDetails": "Invited Talk",
+    "location": "Ewha Womans University ECC, Seoul",
+    "date": "December 15, 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "her2026-faers-llm-coverage-kosmi-autumn",
+    "title": "Comparative Performance of Large Language Models and Supervised Machine-Learning Models for FAERS Seriousness Classification by Training-Set Item Coverage",
+    "authors": [
+      {
+        "name": "Her JS"
+      },
+      {
+        "name": "Park JY"
+      },
+      {
+        "name": "Yoo JW"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "E-poster",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "han2026-hpv-transport-kosmi-autumn",
+    "title": "Transporting a High-Risk HPV Prediction Model to Unlabeled Target Populations under Limited Covariate Overlap: Instability of Inverse-Odds Weighting and Prevalence Recalibration",
+    "authors": [
+      {
+        "name": "Han JH"
+      },
+      {
+        "name": "Her JS"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "E-poster · Best Poster Award",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "han2026-observation-process-kosmi-autumn",
+    "title": "Evaluating Concordance Between Value-Ablated Retention and Observation-Process Contribution for Informative Measurement Patterns in EHR-Based Clinical Prediction",
+    "authors": [
+      {
+        "name": "Han JH"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "Poster P1-28",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "lee2026-gaming-longitudinal-kosmi-autumn",
+    "title": "Longitudinal Analysis of Gaming Behaviors and Depressive Symptoms in Children and Adolescents Using Repeated-Measures Data",
+    "authors": [
+      {
+        "name": "Lee Y"
+      },
+      {
+        "name": "Her JS"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "Poster P2-03",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "jeong2026-reimbursement-db-kosmi-autumn",
+    "title": "Reconstruction of Korean National Health Insurance Drug Reimbursement Lists Into a Research-Ready Longitudinal Ingredient Database",
+    "authors": [
+      {
+        "name": "Jeong EJ"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "E-poster 5-5 · Best Poster Award",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "kim2026-esource-kosmi-autumn",
+    "title": "Expanding eSource: External Data Linkage and the Future of AI-Driven Quality Management",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "venueDetails": "Invited Talk · Symposium 18",
+    "location": "Gyeongju Hwabaek International Convention Center (HICO)",
+    "date": "November 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
+    "id": "kim2026-rectal-prolapse-eunpyeong-seminar",
+    "title": "Trends in Surgical Management of Rectal Prolapse and Rectocele in Korea: A Nationwide Longitudinal Analysis, 2009–2024",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Eunpyeong St. Mary's Hospital Research Seminar",
+    "venueDetails": "Invited Talk",
+    "date": "July 10, 2026",
+    "year": 2026,
+    "category": "national-presentation"
+  },
+  {
     "id": "kim2025-nurses-data-stewards-kssn",
     "title": "Nurses as Data Stewards in the AI Era",
     "authors": [
@@ -952,20 +1314,54 @@
     "category": "national-presentation"
   },
   {
-    "id": "heo2025-faers-dedup-ksmi",
-    "title": "FAERS pharmacovigilance data deduplication methodology Evaluation of impact on drug-adverse reaction signal detection",
+    "id": "her2025-faers-dedup-ksmi-autumn",
+    "title": "FAERS Pharmacovigilance Data Deduplication Methodology: Evaluation of Impact on Drug-Adverse Reaction Signal Detection",
     "authors": [
       {
-        "name": "Heo JS"
+        "name": "Her JS"
       },
       {
         "name": "Kim HJ",
         "isPi": true
       }
     ],
-    "venue": "Fall conference, The Korean Society of Medical Informatics",
-    "location": "Songdo Convensia, Incheon",
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "location": "Songdo Convensia",
     "date": "November 24, 2025",
+    "year": 2025,
+    "category": "national-presentation"
+  },
+  {
+    "id": "lee2025-respiratory-geocode-ksmi-autumn",
+    "title": "Geocode-Based Integration of Public Data on Environmental and Behavioral Risk Factors for Respiratory Disease in the Incheon Region",
+    "authors": [
+      {
+        "name": "Lee YS"
+      },
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Autumn Conference",
+    "location": "Songdo Convensia",
+    "date": "November 24, 2025",
+    "year": 2025,
+    "category": "national-presentation"
+  },
+  {
+    "id": "kim2025-interdisciplinary-kosmi-spring",
+    "title": "Interdisciplinary Collaboration: The Key to Bridging Data, Systems, and Real-World Healthcare in the AI Era",
+    "authors": [
+      {
+        "name": "Kim HJ",
+        "isPi": true
+      }
+    ],
+    "venue": "Korean Society of Medical Informatics Spring Conference",
+    "venueDetails": "Invited Talk · Nursing Informatics Symposium",
+    "location": "BPEX, Busan",
+    "date": "June 2025",
     "year": 2025,
     "category": "national-presentation"
   },
@@ -1018,7 +1414,6 @@
       }
     ],
     "venue": "Annual conference, The Korea Contents Association",
-    "location": null,
     "date": "July 13, 2022",
     "year": 2022,
     "category": "national-presentation"
@@ -1042,7 +1437,6 @@
       }
     ],
     "venue": "Spring conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "June 22, 2022",
     "year": 2022,
     "category": "national-presentation"
@@ -1060,7 +1454,6 @@
       }
     ],
     "venue": "Fall conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "November 4, 2021",
     "year": 2021,
     "category": "national-presentation"
@@ -1078,7 +1471,6 @@
       }
     ],
     "venue": "Fall conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "November 11, 2020",
     "year": 2020,
     "category": "national-presentation"
@@ -1099,7 +1491,6 @@
       }
     ],
     "venue": "Spring conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "June 14, 2018",
     "year": 2018,
     "category": "national-presentation"
@@ -1114,7 +1505,6 @@
       }
     ],
     "venue": "4th Korea Global PhD Fellowship Annual Conference, Korean Global PhD Fellows",
-    "location": null,
     "date": "December 14, 2017",
     "year": 2017,
     "category": "national-presentation"
@@ -1132,7 +1522,6 @@
       }
     ],
     "venue": "Spring conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "June 22, 2017",
     "year": 2017,
     "category": "national-presentation"
@@ -1147,7 +1536,6 @@
       }
     ],
     "venue": "2nd Korea Global PhD Fellowship Annual Conference, Korean Global PhD Fellows",
-    "location": null,
     "date": "December 12, 2015",
     "year": 2015,
     "category": "national-presentation"
@@ -1165,7 +1553,6 @@
       }
     ],
     "venue": "Fall conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "November 22, 2012",
     "year": 2012,
     "category": "national-presentation"
@@ -1186,7 +1573,6 @@
       }
     ],
     "venue": "Spring conference, The Korean Society of Medical Informatics",
-    "location": null,
     "date": "June 23, 2011",
     "year": 2011,
     "category": "national-presentation"
@@ -1204,7 +1590,6 @@
       }
     ],
     "venue": "Spring conference, Korean Association of Infection Control Nurses",
-    "location": null,
     "date": "February 14, 2008",
     "year": 2008,
     "category": "national-presentation"
