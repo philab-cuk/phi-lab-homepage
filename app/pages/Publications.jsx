@@ -125,6 +125,8 @@ function PubItem({ pub }) {
             {isArticle && pub.venueDetails && <>, {pub.venueDetails}</>}
             {!isArticle && pub.location && <>, {pub.location}</>}
             {!isArticle && pub.date && <>, {pub.date}</>}
+            {/* 발표: 발표 형식·번호·수상·초록 게재처(venue_details)는 장소·날짜 뒤에 */}
+            {!isArticle && pub.venueDetails && <>, {pub.venueDetails}</>}
             .
           </>
         )
